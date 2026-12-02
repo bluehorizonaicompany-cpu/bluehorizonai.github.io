@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Horizon AI | Join Us</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#071a36,#123d70,#087eb7);display:flex;justify-content:center;align-items:center;padding:25px 15px}
+.container{width:100%;max-width:430px;background:white;border-radius:22px;padding:32px 25px;box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.logo{text-align:center;margin-bottom:25px}
+.logo-icon{width:65px;height:65px;margin:auto;background:linear-gradient(135deg,#087fc1,#123b70);color:white;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
+.logo h2{color:#123b70;margin-top:13px;font-size:24px}
+.logo p{color:#8290a3;font-size:12px;margin-top:6px;letter-spacing:1px}
+h3{color:#17375e;font-size:23px;margin-bottom:8px}
+.subtitle{color:#8793a3;font-size:13px;margin-bottom:25px}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;color:#344b68;font-weight:bold;margin-bottom:8px}
+input{width:100%;padding:15px;border:1px solid #dce4ed;border-radius:10px;outline:none;font-size:14px;background:#f8fafd}
+input:focus{border-color:#1687cb;background:white}
+.phone-wrap{display:flex;align-items:center;border:1px solid #dce4ed;border-radius:10px;background:#f8fafd;overflow:hidden}
+.phone-wrap:focus-within{border-color:#1687cb;background:white}
+.phone-code{padding:0 12px;color:#17375e;font-size:14px;font-weight:bold;white-space:nowrap}
+.phone-wrap input{border:none;border-radius:0;min-width:0}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+.show-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:#087fc1;font-weight:bold;cursor:pointer}
+.register-btn{width:100%;padding:16px;border:none;border-radius:10px;background:linear-gradient(135deg,#087fc1,#123b70);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin-top:5px}
+.register-btn:disabled{opacity:.7;cursor:not-allowed}
+.loader{display:inline-block;width:19px;height:19px;border:3px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:8px}
+.loader[hidden]{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.message{margin-top:15px;font-size:13px;line-height:1.5;color:#17375e;text-align:center;overflow-wrap:anywhere}
+.notification{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 30px);max-width:380px;padding:16px 20px;border-radius:12px;background:#087443;color:white;font-size:14px;font-weight:bold;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.2);opacity:0;visibility:hidden;transition:.3s ease;z-index:9999}
+.notification.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.footer{text-align:center;margin-top:25px;color:#8793a3;font-size:11px;line-height:1.8}
+a{color:#087fc1;font-weight:bold;text-decoration:none}
+.about-section{margin-top:28px;border:1px solid #e1eaf3;border-radius:14px;overflow:hidden;background:#f8fafd}
+.about-section summary{padding:17px;color:#123b70;font-weight:bold;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.about-section summary::-webkit-details-marker{display:none}
+.about-section summary::after{content:"+";font-size:22px;color:#087fc1}
+.about-section[open] summary::after{content:"−"}
+.about-content{padding:0 17px 18px}
+.about-intro{background:linear-gradient(135deg,#0b2c55,#087fc1);color:white;padding:20px;border-radius:12px;margin-bottom:18px}
+.about-intro h4{font-size:19px;margin-bottom:8px}
+.about-intro p{font-size:12px;line-height:1.7;color:#e5f3ff}
+.about-item{padding:14px 0;border-bottom:1px solid #e4eaf1}
+.about-item:last-child{border-bottom:none}
+.about-item h4{color:#123b70;font-size:14px;margin-bottom:7px}
+.about-item p,.about-item li{color:#64748b;font-size:12px;line-height:1.7}
+.about-item ul{padding-left:18px}
+.about-note{margin-top:15px;padding:12px;background:#edf5fc;border-radius:9px;color:#425c78;font-size:11px;line-height:1.7}
+.referral-hint{font-size:11px;color:#8290a3;margin-top:7px;line-height:1.5}
+.referral-tag{display:inline-block;background:#e8f3ff;color:#087fc1;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:bold;margin-bottom:9px}
+</style>
+</head>
+
+<body>
+<div id="notification" class="notification" role="status"></div>
+
+<div class="container">
+  <div class="logo">
+    <div class="logo-icon">BH</div>
+    <h2>BLUE HORIZON AI</h2>
+    <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
+  </div>
+
+  <h3>Create Account</h3>
+  <p class="subtitle">Join Blue Horizon AI today.</p>
+
+  <form id="registerForm">
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number</label>
+      <div class="phone-wrap">
+        <span class="phone-code">🇪🇹 +251</span>
+        <input type="tel" id="phone" placeholder="9XXXXXXXX" inputmode="numeric" autocomplete="tel-national" maxlength="12" required>
+      </div>
+    </div>
+
+    <!-- PERSONAL INVITATION CODE -->
+    <div class="field">
+      <label for="referralCode">Invitation Code (Optional)</label>
+      <input type="text" id="referralCode" placeholder="Enter invitation code" maxlength="10" style="text-transform:uppercase;">
+      <div class="referral-hint" id="referralHint">Have an invitation code? Enter it here.</div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password" placeholder="Create a password" minlength="6" autocomplete="new-password" required>
+        <button type="button" class="show-password" onclick="togglePassword('password',this)">SHOW</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-wrap">
+        <input type="password" id="confirmPassword" placeholder="Enter your password again" minlength="6" autocomplete="new-password" required>
+        <button type="button" class="show-password" onclick="togglePassword('confirmPassword',this)">SHOW</button>
+      </div>
+    </div>
+
+    <button class="register-btn" type="submit">
+      <span class="btn-text">REGISTER →</span>
+      <span class="loader" hidden></span>
+    </button>
+
+    <p id="message" class="message" role="status"></p>
+
+    <p style="text-align:center;margin-top:20px;color:#64748b;font-size:14px;">
+      Already have an account?
+      <a href="#" onclick="showLogin(event)">Log In</a>
+    </p>
+  </form>
+
+  <details class="about-section">
+    <summary>ABOUT BLUE HORIZON AI</summary>
+    <div class="about-content">
+      <div class="about-intro">
+        <h4>Connecting Markets. Delivering Trust.</h4>
+        <p>Blue Horizon AI is a business initiative focused on digital participation, product visibility, marketing activities, and structured online and offline work opportunities.</p>
+      </div>
+      <div class="about-item">
+        <h4>1. Company Overview</h4>
+        <p>Our stated ambition is to contribute to economic participation and support skills development in Ethiopia through responsible commercial and digital activities.</p>
+      </div>
+      <div class="about-item">
+        <h4>2. Our Vision</h4>
+        <p>To contribute to a more connected and digitally capable economy by supporting responsible commercial activity and accessible opportunities.</p>
+      </div>
+      <div class="about-item">
+        <h4>3. Our Mission</h4>
+        <p>To develop structured digital and market-related activities, communicate terms clearly, and encourage members to participate responsibly and build relevant skills.</p>
+      </div>
+      <div class="about-item">
+        <h4>4. Our Objectives</h4>
+        <ul>
+          <li>Promote genuine products and services.</li>
+          <li>Support clearly described work opportunities.</li>
+          <li>Encourage digital skills and communication.</li>
+          <li>Explore responsible market connections.</li>
+          <li>Encourage informed economic participation.</li>
+        </ul>
+      </div>
+      <div class="about-item">
+        <h4>5. Business Activities</h4>
+        <ul>
+          <li>Product and service promotion.</li>
+          <li>Digital marketing and promotional services.</li>
+          <li>Digital content and eligible platform partnerships.</li>
+          <li>Documented commercial partnerships.</li>
+        </ul>
+        <p>Activities and services are subject to actual business arrangements, available resources, and applicable requirements.</p>
+      </div>
+      <div class="about-item">
+        <h4>6. Our Core Values</h4>
+        <ul>
+          <li><strong>Discipline:</strong> Consistent and reliable work.</li>
+          <li><strong>Transparency:</strong> Clear and accurate information.</li>
+          <li><strong>Education:</strong> Helping members understand procedures.</li>
+          <li><strong>Accountability:</strong> Taking responsibility for actions.</li>
+          <li><strong>Integrity:</strong> Honest communication and conduct.</li>
+          <li><strong>Respect:</strong> Fair treatment of everyone.</li>
+          <li><strong>Improvement:</strong> Learning and improving continuously.</li>
+        </ul>
+      </div>
+      <div class="about-item">
+        <h4>7. Member Responsibilities</h4>
+        <ul>
+          <li>Provide accurate registration information.</li>
+          <li>Protect account access and personal information.</li>
+          <li>Follow current published company policies.</li>
+          <li>Complete assigned work honestly and accurately.</li>
+          <li>Use authorized company communication channels.</li>
+          <li>Submit genuine task reports and evidence.</li>
+        </ul>
+      </div>
+      <div class="about-item">
+        <h4>8. Member Rights</h4>
+        <ul>
+          <li>Receive clear information about applicable terms.</li>
+          <li>Be treated fairly and respectfully.</li>
+          <li>Understand payment calculations and conditions.</li>
+          <li>Access relevant transaction records.</li>
+          <li>Ask questions and raise genuine complaints.</li>
+          <li>Have personal information handled securely.</li>
+          <li>Decide voluntarily whether to participate.</li>
+        </ul>
+      </div>
+      <div class="about-item">
+        <h4>9. Transparency and Accountability</h4>
+        <p>Important announcements, task instructions, payment conditions, and policy changes should be communicated clearly. Transactions and records should be accurate and verifiable.</p>
+      </div>
+      <div class="about-item">
+        <h4>10. Customer Support</h4>
+        <p>Members should use the company's authorized support channels for questions, account concerns, transaction issues, and complaints.</p>
+      </div>
+      <div class="about-note">
+        <strong>Important information:</strong>
+        This profile describes Blue Horizon AI's stated goals and operating principles. Specific services, eligibility, deposits, withdrawals, rewards, and payment conditions must be checked against current official written policies. No income is guaranteed. Members should understand the terms and verify information before making financial decisions.
+      </div>
+    </div>
+  </details>
+
+  <div class="footer">
+    By joining, you agree to our terms and conditions.<br>
+    <strong>Blue Horizon AI Company</strong><br>
+    © 2026 All Rights Reserved.
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
+const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
+
+const supabaseClient=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form=document.getElementById("registerForm");
+const referralInput=document.getElementById("referralCode");
+const referralHint=document.getElementById("referralHint");
+
+// Read the inviter's code from the invitation link
+const referralParams=new URLSearchParams(window.location.search);
+const invitedBy=referralParams.get("ref");
+
+if(invitedBy){
+  referralInput.value=invitedBy.trim().toUpperCase();
+  referralInput.readOnly=true;
+  referralInput.style.background="#edf5fc";
+  referralHint.innerHTML='<span class="referral-tag">INVITATION LINK DETECTED</span><br>Your invitation code has been applied.';
+}
+
+function normalizeEthiopianPhone(value){
+  let digits=value.replace(/\D/g,"");
+
+  if(digits.startsWith("251")){
+    digits=digits.slice(3);
+  }else if(digits.startsWith("0")){
+    digits=digits.slice(1);
+  }
+
+  if(!/^\d{9}$/.test(digits)){
+    throw new Error("Enter a valid Ethiopian phone number with 9 digits.");
+  }
+
+  return "+251"+digits;
+}
+
+function togglePassword(id,button){
+  const password=document.getElementById(id);
+  password.type=password.type==="password"?"text":"password";
+  button.textContent=password.type==="password"?"SHOW":"HIDE";
+}
+
+function setLoading(button,loading,text){
+  button.disabled=loading;
+  button.querySelector(".btn-text").textContent=text;
+  button.querySelector(".loader").hidden=!loading;
+}
+
+function showMessage(text,isError=false){
+  const message=document.getElementById("message");
+  message.textContent=text;
+  message.style.color=isError?"#dc2626":"#087443";
+}
+
+function showNotification(text){
+  const notification=document.getElementById("notification");
+  notification.textContent=text;
+  notification.classList.add("show");
+}
+
+async function createMemberRecord(user,fullName,referralCode){
+  const {data:sessionData,error:sessionError}=
+    await supabaseClient.auth.getSession();
+
+  if(sessionError)throw sessionError;
+
+  const session=sessionData.session;
+
+  if(!session||session.user.id!==user.id){
+    throw new Error("User session is missing or does not match.");
+  }
+
+  const memberRecord={
+    id:session.user.id,
+    "Full name":fullName,
+    phone:session.user.phone,
+    membership_level:0,
+    account_status:"pending",
+    referral_code_used:referralCode||null
+  };
+
+  const {error}=await supabaseClient
+    .from("Members")
+    .insert(memberRecord);
+
+  if(error){
+    console.error("Member profile error:",error);
+    throw new Error(error.message);
+  }
+
+  return true;
+}
+
+// MEMBER REGISTRATION
+form.onsubmit=async function(event){
+  event.preventDefault();
+
+  const button=form.querySelector(".register-btn");
+  setLoading(button,true,"CREATING ACCOUNT...");
+
+  try{
+    const fullName=document.getElementById("fullName").value.trim();
+
+    if(fullName.length<2){
+      throw new Error("Please enter your full name.");
+    }
+
+    const password=document.getElementById("password").value;
+    const confirmPassword=document.getElementById("confirmPassword").value;
+
+    if(password!==confirmPassword){
+      throw new Error("Passwords do not match.");
+    }
+
+    if(password.length<6){
+      throw new Error("Password must contain at least 6 characters.");
+    }
+
+    const phone=normalizeEthiopianPhone(
+      document.getElementById("phone").value
+    );
+
+    const referralCode=referralInput.value.trim().toUpperCase();
+
+    if(referralCode&&!/^BH[A-F0-9]{8}$/.test(referralCode)){
+      throw new Error("The invitation code format is invalid. Please check the code.");
+    }
+
+    // Create the Supabase authentication account
+    const {data,error}=await supabaseClient.auth.signUp({
+      phone:phone,
+      password:password
+    });
+
+    if(error)throw error;
+
+    if(!data.user){
+      throw new Error("Account creation could not be confirmed.");
+    }
+
+    if(!data.session){
+      throw new Error(
+        "Phone confirmation is enabled in Supabase. Please complete phone confirmation before continuing."
+      );
+    }
+
+    // Save member and inviter connection
+    await createMemberRecord(
+      data.user,
+      fullName,
+      referralCode
+    );
+
+    showNotification("ACCOUNT REGISTERED SUCCESSFULLY!");
+
+    setTimeout(function(){
+      window.location.href="dashboard.html";
+    },1800);
+
+  }catch(error){
+    console.error("Registration error:",error);
+    showMessage(
+      error.message||"Registration failed. Please try again.",
+      true
+    );
+  }finally{
+    setLoading(button,false,"REGISTER →");
+  }
+};
+
+// PHONE LOGIN
+function showLogin(event){
+  event.preventDefault();
+
+  document.querySelector("h3").textContent="Welcome Back";
+  document.querySelector(".subtitle").textContent=
+    "Log in to your Blue Horizon AI account.";
+
+  form.innerHTML=`
+    <div class="field">
+      <label for="loginPhone">Phone Number</label>
+      <div class="phone-wrap">
+        <span class="phone-code">🇪🇹 +251</span>
+        <input type="tel" id="loginPhone"
+          placeholder="9XXXXXXXX"
+          inputmode="numeric"
+          maxlength="12"
+          required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+        <button type="button" class="show-password"
+          onclick="togglePassword('loginPassword',this)">SHOW</button>
+      </div>
+    </div>
+
+    <button class="register-btn" type="submit">
+      <span class="btn-text">LOG IN →</span>
+      <span class="loader" hidden></span>
+    </button>
+
+    <p id="loginMessage" class="message" role="status"></p>
+
+    <p style="text-align:center;margin-top:20px;">
+      New member?
+      <a href="#" onclick="location.reload()">Create Account</a>
+    </p>
+  `;
+
+  form.onsubmit=async function(event){
+    event.preventDefault();
+
+    const button=form.querySelector(".register-btn");
+    setLoading(button,true,"LOGGING IN...");
+
+    try{
+      const phone=normalizeEthiopianPhone(
+        document.getElementById("loginPhone").value
+      );
+
+      const password=document.getElementById("loginPassword").value;
+
+      const {error}=await supabaseClient.auth.signInWithPassword({
+        phone:phone,
+        password:password
+      });
+
+      if(error)throw error;
+
+      showNotification("ACCOUNT LOGGED IN SUCCESSFULLY!");
+
+      setTimeout(function(){
+        window.location.href="dashboard.html";
+      },1800);
+
+    }catch(error){
+      const loginMessage=document.getElementById("loginMessage");
+      loginMessage.textContent=error.message||"Login failed. Please try again.";
+      loginMessage.style.color="#dc2626";
+      setLoading(button,false,"LOG IN →");
+    }
+  };
+}
+</script>
+</body>
+</html>
